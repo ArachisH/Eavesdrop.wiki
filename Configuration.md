@@ -1,0 +1,6 @@
+## Introduction
+Eavesdrop has a couple of properties we can alter to determine the behavior of the proxy server. It relies on the usage of the 'archaic' PAC file, to be able to proxy requests from the host to itself which is then forwarded to another proxy server or to the target. The proxy server is started on a specified port and begins listening for PAC requests from the host machine after the Windows 'setup script' has been applied with the local proxy server url.
+
+The primary focus of this library is to allow the manipulation of web traffic between the local host and the remote host. We can achieve this by creating a self-signed certificate and placing it in the root store of the machine. During the installation of the certificate into the root store, the user is prompted to allow this action to happen, which does not require elevated permissions.
+
+The proxy server manually parses the incoming web requests from the host machine, and dynamically creates an **HttpRequestMessage** to use with an exposed **HttpClient** object. This allows us to take advantage of the many features that .NET's **HttpClient** type can offer, while still being able to fully control what we do with the data as it comes in and out without having to worry about manually parsing the responses.
